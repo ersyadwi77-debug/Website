@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandra Prasasti Convection - Maju Bersama Produk UMKM Pangkalpinang</title>
+    <style>
+        /* --- TEMA WARNA & TIPOGRAFI --- */
+        :root {
+            --primary-color: #0d2c54; /* Navy Elegan melambangkan profesionalitas tekstil */
+            --secondary-color: #c97a3e; /* Emas/Cokelat pengrajin untuk kesan industri kreatif */
+            --dark-color: #1a1a1a;
+            --light-color: #f9f9f9;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGASI --- */
+        header {
+            background-color: var(--primary-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+            display: block;
+            font-size: 0.8rem;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(13, 44, 84, 0.85), rgba(13, 44, 84, 0.95)), url('https://images.unsplash.com/photo-1524234107056-1c1f48f64ab8?q=80&w=1200') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            margin-top: 0;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero-tag {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 5px 15px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 20px;
+            border-radius: 3px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #b3662f;
+        }
+
+        /* --- KAMPANYE UTAMA (KUTIPAN) --- */
+        .quote-section {
+            background-color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .quote-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quote-container p {
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .quote-container span {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #777;
+        }
+
+        /* --- LAYOUT UMUM SEKSI --- */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* --- PROFIL PERUSAHAAN --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .vision-mission {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .box-title {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .vision-mission blockquote {
+            font-style: italic;
+            margin-bottom: 25px;
+            padding-left: 15px;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        .vision-mission ol {
+            padding-left: 20px;
+        }
+
+        .vision-mission ol li {
+            margin-bottom: 10px;
+        }
+
+        /* --- TABEL STRUKTUR --- */
+        .structure-section {
+            background-color: #f0f4f8;
+            padding: 80px 20px;
+        }
+
+        .table-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 18px 25px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr {
+            border-bottom: 1px solid #eee;
+        }
+
+        /* --- KAMPANYE SOSIAL --- */
+        .campaign-bg {
+            background-color: var(--white);
+        }
+
+        .campaign-box {
+            background-color: #fff9f5;
+            border-left: 4px solid var(--secondary-color);
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .campaign-box p {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        .campaign-box span {
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        /* --- SINERGI & KEMITRAAN --- */
+        .synergy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card.special {
+            border-top-color: var(--secondary-color);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+
+        /* --- KONTAK & FOOTER --- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 80px 20px 30px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 50px;
+            margin-bottom: 30px;
+        }
+
+        .footer-about h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-about p {
+            color: #a0aec0;
+            font-size: 0.95rem;
+        }
+
+        .footer-links h4, .footer-contact h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-contact p {
+            margin-bottom: 15px;
+            color: #a0aec0;
+            font-size: 0.95rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-contact p strong {
+            color: var(--white);
+            margin-bottom: 2px;
+        }
+
+        .footer-contact a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #718096;
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            nav {
+                display: none; /* Dapat dikembangkan dengan menu hamburger */
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+            .about-grid, .synergy-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            th, td {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGASI BAR -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                SANDRA PRASASTI
+                <span>CONVECTION</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#profil">Profil</a></li>
+                    <li><a href="#struktur">Struktur</a></li>
+                    <li><a href="#kampanye">Kampanye Sosial</a></li>
+                    <li><a href="#sinergi">Sinergi</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BERANDA (HERO SECTION) -->
+    <div id="beranda" class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">Inisiasi Gerakan 2026</div>
+            <h1>SANDRA PRASASTI CONVECTION</h1>
+            <h2>Industri Kreatif Manufaktur Tekstil Berstandar Nasional</h2>
+            <p>Kampanye Sosial & Penguatan Ekonomi Daerah: Gerakan persuasif menggunakan produk konveksi lokal guna menjaga sirkulasi ekonomi Bangka Belitung.</p>
+            <a href="#kampanye" class="btn">Dukung Gerakan Lokal</a>
+        </div>
+    </div>
+
+    <!-- KUTIPAN GERAKAN -->
+    <div class="quote-section">
+        <div class="quote-container">
+            <p>"Setiap helai benang dan jahitan dari pengrajin lokal adalah motor penggerak kemandirian ekonomi daerah kita."</p>
+            <span>- Sandra Prasasti Convection</span>
+        </div>
+    </div>
+
+    <!-- PROFIL PERUSAHAAN -->
+    <section id="profil">
+        <div class="section-title">
+            <h2>Profil Perusahaan</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Mengenal Sandra Prasasti Convection</h3>
+                <p>Sandra Prasasti Convection merupakan unit usaha yang bergerak di bidang industri kreatif manufaktur tekstil yang berbasis di Kota Pangkalpinang. Kami memiliki spesialisasi dalam memproduksi seragam kantor, pakaian komunitas, jas almamater, serta berbagai atribut organisasi.</p>
+                <p>Melalui integrasi teknologi mesin modern dan keahlian tinggi dari para pengrajin lokal, kami berkomitmen penuh untuk membuktikan bahwa kualitas produk buatan Pangkalpinang memiliki standar presisi tinggi yang mampu bersaing ketat dengan vendor dari luar daerah.</p>
+            </div>
+            <div class="vision-mission">
+                <div class="box-title">Visi Kami</div>
+                <blockquote>"Menjadi pusat konveksi unggulan di Bangka Belitung yang menggerakkan kemandirian ekonomi lokal melalui kualitas produksi berstandar nasional."</blockquote>
+                
+                <div class="box-title">Misi Perusahaan</div>
+                <ol>
+                    <li>Menyediakan solusi sandang berkualitas tinggi dengan material pilihan yang nyaman digunakan.</li>
+                    <li>Menjamin ketepatan waktu produksi secara konsisten demi kepuasan relasi dan mitra kerja.</li>
+                    <li>Memberdayakan tenaga jahit dan talenta kreatif lokal secara berkelanjutan di Kota Pangkalpinang.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- STRUKTUR ORGANISASI -->
+    <div id="struktur" class="structure-section">
+        <div class="section-title">
+            <h2>Struktur Organisasi</h2>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Jabatan</th>
+                        <th>Bagian / Cakupan Kerja</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Direktur Utama</strong></td>
+                        <td>Pimpinan tertinggi dan pengambil keputusan strategis.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Manajer Produksi</strong></td>
+                        <td>Membawahi Bagian Potong, Jahit, dan Finishing.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Manajer Pemasaran</strong></td>
+                        <td>Pengembangan pasar, kemitraan, dan komunikasi publik.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Administrasi & Keuangan</strong></td>
+                        <td>Pengelolaan administrasi operasional dan keuangan perusahaan.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- KAMPANYE SOSIAL -->
+    <section id="kampanye" class="campaign-bg">
+        <div class="section-title">
+            <h2>Maju Bersama Produk UMKM Pangkalpinang</h2>
+        </div>
+        <div style="max-width: 900px; margin: 0 auto;">
+            <p style="font-size: 1.1rem; margin-bottom: 20px; text-align: justify;">Aspek utama dan wujud nyata dari misi sosial perusahaan, Sandra Prasasti Convection secara resmi meluncurkan gerakan persuasif <strong>"Maju Bersama Produk UMKM Pangkalpinang"</strong>. Kampanye ini dirancang untuk membangkitkan kesadaran kolektif instansi pemerintah, perusahaan swasta, serta seluruh lapisan masyarakat agar memprioritaskan produk lokal.</p>
+            <p style="font-size: 1.1rem; margin-bottom: 20px; text-align: justify;">Kami menekankan bahwa setiap keputusan untuk membelanjakan anggaran di dalam daerah akan membawa dampak berantai <em>(multiplier effect)</em> yang signifikan. Uang yang berputar di dalam kota akan secara langsung meningkatkan daya beli masyarakat dan memperkuat ketahanan ekonomi lokal.</p>
+            
+            <div class="campaign-box">
+                <p>"Membeli produk lokal adalah tindakan nyata dalam menjaga stabilitas ekonomi kita. Dengan mempercayakan produksi seragam atau atribut organisasi kepada UMKM lokal, kita secara otomatis sedang membantu membuka lapangan kerja dan memutar modal di dalam kota kita sendiri."</p>
+                <span>- Manajemen Sandra Prasasti Convection</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SINERGI & KEMITRAAN -->
+    <section id="sinergi">
+        <div class="section-title">
+            <h2>Sinergi & Kemitraan</h2>
+            <p style="text-align: center; max-width: 700px; margin: -40px auto 40px auto; color: #666;">Langkah nyata membangun ekosistem mandiri. Gerakan ini tidak hanya berhenti pada ajakan verbal, melainkan diiringi dengan aksi kolaboratif nyata:</p>
+        </div>
+        <div class="synergy-grid">
+            <div class="card">
+                <h3>Program Edukasi Digital</h3>
+                <p>Melalui akun media sosial resmi, kami aktif mengedukasi publik mengenai keunggulan pemilihan bahan tekstil lokal serta memperkenalkan profil tenaga kerja kreatif di balik setiap helai pakaian.</p>
+            </div>
+            <div class="card special">
+                <h3>Promo Khusus Re-Branding</h3>
+                <p>Guna mendorong sinergi antar pengusaha, kami menyediakan penawaran khusus bagi pelaku UMKM lain di Pangkalpinang yang ingin melakukan pembaruan identitas visual (re-branding) produk mereka.</p>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 50px; font-weight: 500; color: var(--primary-color);">Dengan terciptanya ekosistem yang solid, diharapkan produk lokal mampu menjadi tuan rumah di negeri sendiri sekaligus memberikan kontribusi nyata terhadap pertumbuhan Produk Domestik Regional Bruto (PDRB) Provinsi Kepulauan Bangka Belitung.</p>
+    </section>
+
+    <!-- FOOTER & KONTAK -->
+    <footer id="kontak">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>SANDRA PRASASTI CONVECTION</h3>
+                <p>Industri kreatif manufaktur tekstil berbasis kemitraan daerah. Berkomitmen menjaga stabilitas ekonomi melalui penyediaan sandang berstandar nasional dan pemberdayaan pengrajin lokal Pangkalpinang.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#profil">Profil Perusahaan</a></li>
+                    <li><a href="#kampanye">Kampanye Sosial</a></li>
+                    <li><a href="#sinergi">Sinergi Kemitraan</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Kontak & Layanan</h4>
+                <p>
+                    <strong>Alamat Kantor & Workshop:</strong>
+                    Jl. Sungai Selan (Depan Asrama Polisi), Kota Pangkalpinang, Kepulauan Bangka Belitung.
+                </p>
+                <p>
+                    <strong>Telepon / WhatsApp:</strong>
+                    <a href="https://wa.me/6281222309992" target="_blank">0812-2230-9992</a>
+                </p>
+                <p>
+                    <strong>Instagram Resmi:</strong>
+                    <a href="https://instagram.com/sandrapc_2012" target="_blank">@sandrapc_2012</a>
+                </p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Sandra Prasasti Convection. All Rights Reserved. | Inisiasi Gerakan Penguatan Ekonomi Daerah.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
